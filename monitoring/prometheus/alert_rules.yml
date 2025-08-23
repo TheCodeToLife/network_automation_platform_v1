@@ -1,0 +1,27 @@
+groups:
+- name: network_interface_alerts
+  rules:
+  - alert: InterfaceDown
+    expr: |
+      (ifOperStatus{job="arista_interfaces"})
+        * on(instance, ifIndex)
+        group_left(ifDescr)
+        (ifDescr{job="arista_interfaces"} * 0 + 1)
+        * on(instance, ifIndex)
+        group_left(ifAlias)
+        (ifAlias{job="arista_interfaces"} * 0 + 1)
+       * on(instance, ifIndex)
+        group_left(ifAdminStatus)
+        (ifAdminStatus{job="arista_interfaces"} * 0 + 1) ==2
+    for: 30s
+    labels:
+      severity: critical
+      service: network
+      interface: "{{ $labels.ifDescr }}"
+      description: "{{ $labels.ifAlias }}"
+    annotations:
+      summary: "Interface {{ $labels.ifDescr }} ({{ $labels.ifAlias }}) is down"
+      description: "Interface {{ $labels.ifDescr }} with description '{{ $labels.ifAlias }}' on device {{ $labels.instance }} has been operationally down (ifOperStatus=2) for more than 30 seconds"
+      interface_number: "{{ $labels.ifDescr }}"
+      interface_description: "{{ $labels.ifAlias }}"
+      device: "{{ $labels.instance }}"

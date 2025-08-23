@@ -1,0 +1,167 @@
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+scrape_configs:
+  # Lightweight important monitoring (every 15s)
+  - job_name: 'if-mib'
+    scrape_interval: 15s
+    static_configs:
+      - targets: 
+          - 'spine1' #spine1
+          - 'spine2' #spine2
+          - 'leaf1' #leaf1
+          - 'leaf2' #leaf2
+          - 'tor1' #tor1
+          - 'tor2' #tor2
+    metrics_path: /snmp
+    params:
+      module: [if_mib]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: __address__
+        replacement: snmp-exporter:9116
+      - source_labels: [__param_target]
+        target_label: instance
+
+  # Extended Intf monitoring (every 60s)
+  - job_name: 'arista_interfaces'
+    scrape_interval: 60s
+    static_configs:
+      - targets: 
+          - 'spine1' #spine1
+          - 'spine2' #spine2
+          - 'leaf1' #leaf1
+          - 'leaf2' #leaf2
+          - 'tor1' #tor1
+          - 'tor2' #tor2
+    metrics_path: /snmp
+    params:
+      module: [arista_interfaces]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: __address__
+        replacement: snmp-exporter:9116
+      - source_labels: [__param_target]
+        target_label: instance
+
+  # BGP monitoring (every 60s)
+  - job_name: 'arista_bgp'
+    scrape_interval: 60s
+    static_configs:
+      - targets: 
+          - 'spine1' #spine1
+          - 'spine2' #spine2
+          - 'leaf1' #leaf1
+          - 'leaf2' #leaf2
+          - 'tor1' #tor1
+          - 'tor2' #tor2
+    metrics_path: /snmp
+    params:
+      module: [arista_bgp]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: __address__
+        replacement: snmp-exporter:9116
+      - source_labels: [__param_target]
+        target_label: instance
+
+  # System monitoring (every 60s)
+  - job_name: 'arista-system'
+    scrape_interval: 60s
+    static_configs:
+      - targets: 
+          - 'spine1' #spine1
+          - 'spine2' #spine2
+          - 'leaf1' #leaf1
+          - 'leaf2' #leaf2
+          - 'tor1' #tor1
+          - 'tor2' #tor2
+    metrics_path: /snmp
+    params:
+      module: [arista-system]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: __address__
+        replacement: snmp-exporter:9116
+      - source_labels: [__param_target]
+        target_label: instance
+
+  # Env monitoring (every 60s)
+  - job_name: 'arista_environmental'
+    scrape_interval: 60s
+    static_configs:
+      - targets: 
+          - 'spine1' #spine1
+          - 'spine2' #spine2
+          - 'leaf1' #leaf1
+          - 'leaf2' #leaf2
+          - 'tor1' #tor1
+          - 'tor2' #tor2
+    metrics_path: /snmp
+    params:
+      module: [arista_environmental]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: __address__
+        replacement: snmp-exporter:9116
+      - source_labels: [__param_target]
+        target_label: instance
+
+  # CPU and Mem monitoring (every 60s)
+  - job_name: 'arista_resources'
+    scrape_interval: 60s
+    static_configs:
+      - targets: 
+          - 'spine1' #spine1
+          - 'spine2' #spine2
+          - 'leaf1' #leaf1
+          - 'leaf2' #leaf2
+          - 'tor1' #tor1
+          - 'tor2' #tor2
+    metrics_path: /snmp
+    params:
+      module: [arista_resources]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: __address__
+        replacement: snmp-exporter:9116
+      - source_labels: [__param_target]
+        target_label: instance        
+
+  # Everything (every 120s)
+  - job_name: 'arista_complete'
+    scrape_interval: 120s
+    static_configs:
+      - targets: 
+          - 'spine1' #spine1
+          - 'spine2' #spine2
+          - 'leaf1' #leaf1
+          - 'leaf2' #leaf2
+          - 'tor1' #tor1
+          - 'tor2' #tor2
+    metrics_path: /snmp
+    params:
+      module: [arista_complete]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: __address__
+        replacement: snmp-exporter:9116
+      - source_labels: [__param_target]
+        target_label: instance                
+
+rule_files:
+  - "alert_rules.yml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          - alertmanager:9093

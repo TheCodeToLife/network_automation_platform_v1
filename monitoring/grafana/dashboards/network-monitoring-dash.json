@@ -1,0 +1,642 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 3,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "default": true,
+        "type": "prometheus",
+        "uid": "fevpevgyxqjuoc"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 13,
+        "x": 0,
+        "y": 0
+      },
+      "id": 5,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "11.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "fevpevgyxqjuoc"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "sysUpTime{instance=~\"$Hosts\"} / 100",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Uptime",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "job": true
+            },
+            "includeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Value": "Uptime",
+              "instance": "Hostname"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "default": true,
+        "type": "prometheus",
+        "uid": "fevpevgyxqjuoc"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 11,
+        "x": 13,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "fevpevgyxqjuoc"
+          },
+          "editorMode": "code",
+          "expr": "# Current CPU utilization percentage\nhrProcessorLoad{instance=~\"$Hosts\", job=\"arista_resources\"}",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "{{instance}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "CPU Utilization",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "default": true,
+        "type": "prometheus",
+        "uid": "fevpevgyxqjuoc"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "mode": "basic",
+              "type": "color-background"
+            },
+            "inspect": false
+          },
+          "mappings": [
+            {
+              "options": {
+                "1": {
+                  "color": "semi-dark-green",
+                  "index": 0,
+                  "text": "Up"
+                },
+                "2": {
+                  "color": "semi-dark-red",
+                  "index": 1,
+                  "text": "Down"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "__systemRef": "hideSeriesFrom",
+            "matcher": {
+              "id": "byNames",
+              "options": {
+                "mode": "exclude",
+                "names": [
+                  "tor2:Ethernet2  - Up"
+                ],
+                "prefix": "All except:",
+                "readOnly": true
+              }
+            },
+            "properties": []
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 13,
+        "x": 0,
+        "y": 8
+      },
+      "id": 1,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "frameIndex": 0,
+        "showHeader": true
+      },
+      "pluginVersion": "11.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "fevpevgyxqjuoc"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "(ifOperStatus{job=\"arista_interfaces\", instance=~\"$Hosts\"})\n  * on(instance, ifIndex)\n  group_left(ifDescr)\n  (ifDescr{job=\"arista_interfaces\"} * 0 + 1)\n  * on(instance, ifIndex)\n  group_left(ifAlias)\n  (ifAlias{job=\"arista_interfaces\"} * 0 + 1)\n * on(instance, ifIndex)\n  group_left(ifAdminStatus)\n  (ifAdminStatus{job=\"arista_interfaces\", instance=~\"$Hosts\"} * 0 + 1)\n",
+          "format": "table",
+          "hide": false,
+          "instant": true,
+          "interval": "",
+          "legendFormat": "{{instance}}:{{ifDescr}} \"{{ifAlias}}\" - {{ifAdminStatus}}/Up",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Interface Status",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": false,
+              "ifIndex": true,
+              "job": true
+            },
+            "includeByName": {},
+            "indexByName": {
+              "Time": 0,
+              "Value": 6,
+              "ifAlias": 3,
+              "ifDescr": 2,
+              "ifIndex": 4,
+              "instance": 1,
+              "job": 5
+            },
+            "renameByName": {
+              "Time": "",
+              "Value": "Operational Status",
+              "ifAlias": "Description",
+              "ifDescr": "Number",
+              "ifIndex": "SNMP Index",
+              "instance": "Hostname",
+              "job": "Prometh Job"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "default": true,
+        "type": "prometheus",
+        "uid": "fevpevgyxqjuoc"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 2,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 13,
+        "x": 0,
+        "y": 17
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "fevpevgyxqjuoc"
+          },
+          "editorMode": "code",
+          "expr": "(\n  rate(ifHCInOctets{job=\"arista_interfaces\", instance=~\"$instance\"}[5m]) * 8\n  * on(instance, ifIndex)\n  group_left(ifDescr)\n  (ifDescr{job=\"arista_interfaces\", instance=~\"$instance\"} * 0 + 1)\n  * on(instance, ifIndex)\n  group_left(ifAlias)\n  (ifAlias{job=\"arista_interfaces\", instance=~\"$instance\"} * 0 + 1)\n)\nor\n(\n  rate(ifHCOutOctets{job=\"arista_interfaces\", instance=~\"$instance\"}[5m]) * 8 * -1\n  * on(instance, ifIndex)\n  group_left(ifDescr)\n  (ifDescr{job=\"arista_interfaces\", instance=~\"$instance\"} * 0 + 1)\n  * on(instance, ifIndex)\n  group_left(ifAlias)\n  (ifAlias{job=\"arista_interfaces\", instance=~\"$instance\"} * 0 + 1)\n)",
+          "hide": true,
+          "instant": false,
+          "legendFormat": "{{instance}}:{{ifDescr} {{ifAlias}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Interface Utilization",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "default": true,
+        "type": "prometheus",
+        "uid": "fevpevgyxqjuoc"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 0,
+          "mappings": [
+            {
+              "options": {
+                "1": {
+                  "color": "text",
+                  "index": 0,
+                  "text": "Idle"
+                },
+                "2": {
+                  "color": "dark-red",
+                  "index": 1,
+                  "text": "Connect"
+                },
+                "3": {
+                  "color": "dark-red",
+                  "index": 2,
+                  "text": "Active"
+                },
+                "4": {
+                  "color": "dark-orange",
+                  "index": 3,
+                  "text": "OpenSent"
+                },
+                "5": {
+                  "color": "dark-orange",
+                  "index": 4,
+                  "text": "OpenConfirm"
+                },
+                "6": {
+                  "color": "dark-green",
+                  "index": 5,
+                  "text": "Established"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "max": 6,
+          "min": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 13,
+        "x": 0,
+        "y": 25
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "11.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "fevpevgyxqjuoc"
+          },
+          "editorMode": "code",
+          "expr": "aristaBgp4V2PeerState{job=\"arista_bgp\", instanc=~\"$Hosts\"}\n  * on(instance, aristaBgp4V2PeerRemoteAddr)\n  group_left(aristaBgp4V2PeerLocalAddr)\n  (aristaBgp4V2PeerLocalAddr{job=\"arista_bgp\", instance=~\"$Hosts\"} * 0 + 1)\n  * on(instance, aristaBgp4V2PeerRemoteAddr)\n  group_left(aristaBgp4V2PeerDescription)\n  (aristaBgp4V2PeerDescription{job=\"arista_bgp\", instance=~\"$Hosts\"} * 0 + 1)\n  * on(instance, aristaBgp4V2PeerRemoteAddr)\n  group_left(aristaBgp4V2PeerAdminStatus)\n  (aristaBgp4V2PeerAdminStatus{job=\"arista_bgp\", instance=~\"$Hosts\"} * 0 + 1)\n",
+          "instant": false,
+          "legendFormat": "{{instance}}, {{aristaBgp4V2PeerDescription}}, Local: {{aristaBgp4V2PeerLocalAddr}}, Remote: {{aristaBgp4V2PeerRemoteAddr}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "BGP Transitions",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {}
+        }
+      ],
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 39,
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allValue": ".*",
+        "current": {
+          "selected": false,
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "fevpevgyxqjuoc"
+        },
+        "definition": "label_values(instance)",
+        "description": "Host list",
+        "hide": 0,
+        "includeAll": true,
+        "multi": false,
+        "name": "Hosts",
+        "options": [],
+        "query": {
+          "qryType": 1,
+          "query": "label_values(instance)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "^[A-Za-z]*[A-Za-z][A-Za-z0-9-. _]*$",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Network Monitoring Dash",
+  "uid": "fevpfyto6yakgf",
+  "version": 15,
+  "weekStart": ""
+}
