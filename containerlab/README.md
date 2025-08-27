@@ -1,8 +1,10 @@
-# BGP EVPN Lab with Linux Clients
+# BGP Everywhere with EVPN Lab with Linux Clients
 
-A simplified Arista EOS containerlab topology demonstrating BGP EVPN functionality with real Linux endpoints. This lab provides a minimal EVPN setup with one shared VLAN across two ToR switches and two Linux clients for testing cross-fabric connectivity. The fabric employs "BGP Everywhere" (eBGP with unique private AS numbers per device), ECMP, and full mesh redundancy. eBGP was chosen for scalability over OSPF due to its improved scaling and limited control plane traffic; however, deployment is more intensive due to the scope of configuration required.
+A simplified Arista EOS containerlab topology demonstrating a BGP Everywhere fabric and EVPN functionality with Linux VXLAN test endpoints. This lab provides a minimal EVPN setup with one shared VLAN across two ToR switches and two Linux clients for testing cross-fabric connectivity. The fabric employs "BGP Everywhere" (eBGP with unique private AS numbers per device), ECMP, and full mesh redundancy. eBGP was chosen over OSPF due to its improved scaling and limited control plane traffic; however, deployment is more intensive due to the scope of configuration required.
 
 ## Architecture
+<img src="topology.clab.jpg" alt="Lab Topology" width="400">
+
 
 ```
                     [spine1]────────[spine2]
@@ -18,11 +20,12 @@ A simplified Arista EOS containerlab topology demonstrating BGP EVPN functionali
 
 ```
 
+
 **Full mesh connectivity:**
 - **Spine-Leaf**: All spines connect to all leafs (4 links total)
 - **Leaf-ToR**: All leafs connect to all ToRs (4 links total)  
-- **Spine-Spine**: Redundant spine interconnect (2 links)
-- **Leaf-Leaf**: Redundant leaf interconnect (2 links)
+- **Spine-Spine**: Redundant spine interconnect (1 link)
+- **Leaf-Leaf**: Redundant leaf interconnect (1 link)
 
 ## Key Features
 

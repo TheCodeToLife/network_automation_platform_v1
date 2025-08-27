@@ -1,19 +1,33 @@
 # Arista + BGP Everywhere Containerlab Demo Leveraging Prometheus and FastAPI to Turn Link Outage Alerts into Jira Tickets.
 
-This project demonstrates a network topology using Arista EOS (CEOS) devices in Containerlab. It includes BGP Everywhere for routing, SNMP Exporter for metrics collection, Prometheus + Alertmanager for monitoring/hooking, Grafana for visualization, and a custom FastAPI application to automate link down notifications and ticketing -- a simulated production monitoring stack even with asyncio! The program incorporates deduplication to prevent duplicate tickets for the same link issue from remote peers, and some forethought for scalability in production environments: modularity could easily facilitate Kubernetes, Redis caching, and Postgres for scaling (although needs improvement). 
+This project demonstrates a network topology using Arista EOS (CEOS) devices in Containerlab. It includes BGP Everywhere, EVPN, SNMP Exporter for metrics collection, Prometheus + Alertmanager for monitoring/hooking, Grafana for visualization, and a custom FastAPI application to automate link down notifications and ticketing -- a simulated production monitoring stack even with asyncio! The program incorporates deduplication to prevent duplicate tickets for the same link issue from remote peers, and some forethought for scalability in production environments: modularity could easily facilitate Kubernetes, Redis caching, and Postgres for scaling (although needs improvement). 
 
-The topology consists of spine switches (spine1, spine2), leaf switches (leaf1, leaf2), ToR switches (tor1, tor2) in a full mesh. The linux hosts (client1, client2) are single-homed to each ToR. Each device runs a customized EOS configuration with features enabled such as SNMP, BGP Everywhere, and VXLAN+EVPN connecting client1 and client2. 
+For detailed containerlab and topology information, see `containerlab/README.md`
 
-The FastAPI application listens on port 8000 and provides an API endpoint for Alertmanager. Alertmanager calls the FastAPI which in turn calls Jira Free-tier Cloud ticketing's API to make link down tickets. It ensuring no duplicate tickets are created for the same issue and even auto-closes after a set amount of time if the issue was resolved. This application can be extended or integrated with real ticketing systems in production scenarios, but of course some things would need to be reevaluated and made more robust. 
+For detail FastAPI and workflow information, see `monitoring/fastapi/README.md`
 
-This setup is designed as a 48-hour demo, **leveraging AI assistance** as a force multiplier to enhance efficiency and effectiveness in such a short period. Any code comments, nits, or suggestions are welcome! 
+This setup is designed as a 48-hour demo, **leveraging AI's assistance** as a force multiplier to enhance efficiency and effectiveness in such a short period. Any code comments, nits, or suggestions are welcome! 
 
 To run this demo:
 1. Ensure you have Containerlab installed (`curl -sL https://containerlab.dev/setup | sudo -E bash -s "all"`). Check you have `cEOS-lab-4.34.2F.tar.xz` downloaded (MD5 e364a9b0c1c405a913a027acda6942a5) and prepared for use in clab: `docker image import cEOS64-lab-4.34.2F.tar ceosimage:4.34.2F`.
-2. Run `./containerlab/deploy_and_start.sh` to start the containerlab simulation. It will prompt you to run automatic verification steps polling BGP, EVPN, RIBs, and even pings across remote VXLAN clients. 
-3. Add your credentials for your cloud project in Jira to `monitoring/fastapi/.env`.
-4. Run the docker-compose yml in the monitoring directory: `docker-compose up -d` 
-5. Check health:
+2. Update your `/etc/hosts`:
+    ```
+    sudo sh -c 'grep -q "^#network-automation-platform in clab$" /etc/hosts || sudo cat >>/etc/hosts <<EOF
+    #network-automation-platform in clab
+    172.20.20.11 spine1
+    172.20.20.22 leaf2
+    172.20.20.21 leaf1
+    172.20.20.42 client2
+    172.20.20.41 client1
+    172.20.20.32 tor2
+    172.20.20.31 tor1
+    172.20.20.12 spine2
+    EOF'
+    ```
+3. Run `./containerlab/deploy_and_start.sh` to start the containerlab simulation. It will prompt you to run automatic verification steps polling BGP, EVPN, RIBs, and even pings across remote VXLAN clients. 
+4. Add your credentials for your cloud project in Jira to `monitoring/fastapi/.env`.
+5. Run the docker-compose yml in the monitoring directory: `docker-compose up -d` 
+6. Check health:
 
     **Prometheus web UI and API**
 
@@ -31,10 +45,9 @@ To run this demo:
     **FastAPI Webhook endpoint**
 
     - `curl -f http://localhost:8000` 
-
-6. Trigger a link down and monitor for ticket creation:
+76. Trigger a link down and monitor for ticket creation:
     - `$ docker compose logs -f`
-    - `$ ssh admin@172.20.20.11`(spine1, admin pw)
+    - `$ ssh admin@spine1`(admin/admin)
     - `# enable`
     - `# configure interface Et1`
     - `# shutdown`

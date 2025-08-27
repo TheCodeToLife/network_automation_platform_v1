@@ -1,6 +1,6 @@
 # Network Alert Webhook Service
 
-A FastAPI-based webhook receiver that processes network alerting data from Prometheus Alertmanager and automatically manages Jira tickets only for peering link outages as a demo. The program has been modualarized to allow for further development and integration into other systems, but is not intended for production use. 
+A FastAPI-based webhook receiver that processes network alerting data from Prometheus Alertmanager and automatically manages Jira tickets (only for peering link outages as a demo). The program has been modualarized to allow for further development and integration into other systems, but is not intended for production use in its current state. 
 
 ## 🎯 Purpose
 
@@ -73,9 +73,6 @@ Database query optimization
 1. Follow the root-level README.md
 2. Access Prometheus and the FastAPI application at `http://localhost:9090` and `http://localhost:8000`, respectively.
 
-### Prerequisites
-
-- See root-level README.md
 
 ### 1. Environment Configuration
 
