@@ -1,0 +1,67 @@
+{
+  "freeTextAnnotations": [],
+  "freeShapeAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "leaf1",
+      "position": {
+        "x": 77,
+        "y": 63
+      }
+    },
+    {
+      "id": "spine2",
+      "position": {
+        "x": 133,
+        "y": -7
+      }
+    },
+    {
+      "id": "spine1",
+      "position": {
+        "x": 77,
+        "y": -7
+      }
+    },
+    {
+      "id": "tor2",
+      "position": {
+        "x": 133,
+        "y": 133
+      }
+    },
+    {
+      "id": "leaf2",
+      "position": {
+        "x": 133,
+        "y": 63
+      }
+    },
+    {
+      "id": "client2",
+      "position": {
+        "x": 133,
+        "y": 203
+      }
+    },
+    {
+      "id": "tor1",
+      "position": {
+        "x": 77,
+        "y": 133
+      }
+    },
+    {
+      "id": "client1",
+      "position": {
+        "x": 77,
+        "y": 203
+      }
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {}
+}

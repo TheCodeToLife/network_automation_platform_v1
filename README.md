@@ -1,12 +1,18 @@
 # Arista + BGP Everywhere Containerlab Demo Leveraging Prometheus and FastAPI to Turn Link Outage Alerts into Jira Tickets.
 
-This project demonstrates a network topology using Arista EOS (CEOS) devices in Containerlab. It includes BGP Everywhere, EVPN, SNMP Exporter for metrics collection, Prometheus + Alertmanager for monitoring/hooking, Grafana for visualization, and a custom FastAPI application to automate link down notifications and ticketing -- a simulated production monitoring stack even with asyncio! The program incorporates deduplication to prevent duplicate tickets for the same link issue from remote peers, and some forethought for scalability in production environments: modularity could easily facilitate Kubernetes, Redis caching, and Postgres for scaling (although needs improvement). 
+This short demo creates a full end-to-end network stack demonstrating the power of generative AI in experienced hands. Containerlab is an emerging technology used to deploy digital twin networks like the one used in this lab. Arista cEOS containers were deployed in a spine-leaf eBGP fabric with client-to-client peerings over VXLAN and EVPN. 
+
+Although not hands-free, this showcases how generative AI can be used to make a digital twin or production network template which can then be revised and molded by experienced engineers in a fraction of the time it used to take. Even mechanisms to scale out in prod and alert deduplication logic have been added. 
+
+The details and jargon: For observability, telemetry was fed to Prometheus by snmp exporter where thresholds were set in alertmanager and PromQL. A Python FastAPI stack ingests alert hooks generating tickets in a free tier Jira Cloud project when something fails.  
+
+The program incorporates deduplication to prevent redundant tickets for the same issue (even when coming from remote peers) as well as auto-closure. These are critical details learned from production experience drastically enhancing signal-to-noise and efficiency. Forethought for scalability in production environments included asyncio for multiple concurrent network devices, and integrated modularity to easily facilitate Kubernetes, Redis caching, and Postgres. Of course, this is a demo... a production environment would dictate a more robust implementation.  
 
 For detailed containerlab and topology information, see `containerlab/README.md`
 
 For detail FastAPI and workflow information, see `monitoring/fastapi/README.md`
 
-This setup is designed as a 48-hour demo, **leveraging AI's assistance** as a force multiplier to enhance efficiency and effectiveness in such a short period. Any code comments, nits, or suggestions are welcome! 
+Any code comments, nits, or suggestions are welcome! 
 
 To run this demo:
 1. Ensure you have Containerlab installed (`curl -sL https://containerlab.dev/setup | sudo -E bash -s "all"`). Check you have `cEOS-lab-4.34.2F.tar.xz` downloaded (MD5 e364a9b0c1c405a913a027acda6942a5) and prepared for use in clab: `docker image import cEOS64-lab-4.34.2F.tar ceosimage:4.34.2F`.

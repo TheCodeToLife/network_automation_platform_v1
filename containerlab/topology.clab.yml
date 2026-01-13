@@ -698,15 +698,11 @@ topology:
         - ip route add default via 192.168.100.2
 
   links:
-    # Single Spine to Spine interconnect
-    - endpoints: ["spine1:et3", "spine2:et3"]
     # Spine to Leaf connections (preserved all)
     - endpoints: ["spine1:et1", "leaf1:et1"]
     - endpoints: ["spine1:et2", "leaf2:et1"]
     - endpoints: ["spine2:et1", "leaf1:et2"]
     - endpoints: ["spine2:et2", "leaf2:et2"]
-    # Single Leaf to Leaf interconnect
-    - endpoints: ["leaf1:et3", "leaf2:et3"]
     # Leaf to ToR connections (preserved all)
     - endpoints: ["leaf1:et5", "tor1:et1"]
     - endpoints: ["leaf1:et6", "tor2:et1"]

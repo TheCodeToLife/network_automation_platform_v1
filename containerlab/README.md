@@ -3,17 +3,17 @@
 A simplified Arista EOS containerlab topology demonstrating a BGP Everywhere fabric and EVPN functionality with Linux VXLAN test endpoints. This lab provides a minimal EVPN setup with one shared VLAN across two ToR switches and two Linux clients for testing cross-fabric connectivity. The fabric employs "BGP Everywhere" (eBGP with unique private AS numbers per device), ECMP, and full mesh redundancy. eBGP was chosen over OSPF due to its improved scaling and limited control plane traffic; however, deployment is more intensive due to the scope of configuration required.
 
 ## Architecture
-<img src="topology.clab.jpg" alt="Lab Topology" width="400">
+<img src="topology.clab.png" alt="Lab Topology" width="400">
 
 
 ```
-                    [spine1]────────[spine2]
+                    [spine1]        [spine2]
                       │  \           /   |
                       │                  |
                       │  /           \   │
-                   [leaf1]────────────[leaf2]
+                   [leaf1]           [leaf2]
                       │  \             / │
-                   [tor1]──────────────[tor2]
+                   [tor1]             [tor2]
                       │                  │
                   [client1]          [client2]
                192.168.100.10    192.168.100.20
