@@ -24,8 +24,6 @@ A simplified Arista EOS containerlab topology demonstrating a BGP Everywhere fab
 **Full mesh connectivity:**
 - **Spine-Leaf**: All spines connect to all leafs (4 links total)
 - **Leaf-ToR**: All leafs connect to all ToRs (4 links total)  
-- **Spine-Spine**: Redundant spine interconnect (1 link)
-- **Leaf-Leaf**: Redundant leaf interconnect (1 link)
 
 ## Key Features
 
